@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waconia Way — Coach Development Review</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--navy:#182840;--purple:#593b77;--gold:#e5ba56;--paper:#f5f5f2;--ink:#263143;--muted:#606b78;--line:#dce0e1;--soft:#f1eef5;--white:#fff}
+body{margin:0;background:var(--paper);font:16px/1.5 'Segoe UI',system-ui,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;border-bottom:5px solid var(--gold)}
+.header-inner{max-width:1120px;margin:auto;padding:23px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:750;letter-spacing:.025em;font-size:17px}
+.header-inner small{font-size:13px;color:#d1dbe8}
+main{max-width:1120px;margin:auto;padding:34px 28px 44px}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.12;margin:0 0 10px;letter-spacing:-.025em;color:var(--navy)}
+h2{font-size:21px;line-height:1.25;margin:0 0 5px;color:var(--navy)}
+h3{margin:0;font-size:17px;line-height:1.35;font-weight:700}
+p{margin:0;color:var(--muted)}
+.intro{max-width:680px}
+.controls{display:flex;align-items:end;gap:20px;margin:26px 0 18px;flex-wrap:wrap}
+label.field{display:block;font-weight:650;font-size:13px;margin-bottom:6px;color:var(--navy)}
+select,textarea{font:inherit;color:var(--ink);border:1px solid #aeb7c1;background:white;border-radius:6px;padding:9px 12px}
+select#stage{min-width:220px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid #abb3bf;color:var(--navy);background:white;border-radius:6px;padding:9px 13px;font-weight:650}
+button[aria-selected="true"]{background:var(--purple);color:white;border-color:var(--purple)}
+button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bb8413;outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:9px;box-shadow:0 2px 8px #18284008}
+.domain-header{padding:20px 22px;border-bottom:1px solid var(--line)}
+.domain-header p{font-size:14px}
+.principle{padding:19px 22px;border-bottom:1px solid var(--line)}
+.principle:last-child{border:0}
+.principle-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.principle p{font-size:14px;margin-top:6px}
+.level{display:inline-block;color:#4d3764;background:var(--soft);font-size:12px;line-height:1.3;font-weight:700;border-radius:4px;padding:5px 8px;flex-shrink:0;max-width:125px;text-align:center}
+.intent{margin:10px 0 11px;font-size:13px;color:var(--muted)}
+.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.focus{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:650;color:var(--navy);cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--purple);margin:0}
+details{margin-top:10px}
+summary{width:fit-content;cursor:pointer;color:var(--purple);font-size:13px;font-weight:650}
+.feedback{display:grid;gap:6px;margin-top:10px;padding:13px;background:#f8f7fa;border-radius:6px}
+textarea{resize:vertical;width:100%;min-height:70px;font-size:14px}
+.side{padding:20px}
+.side p{font-size:14px;margin-bottom:15px}
+#summary-list{display:grid;gap:13px;margin:15px 0 19px}
+.empty{font-size:14px;color:var(--muted);border:1px dashed var(--line);padding:13px;border-radius:6px}
+.summary-group{border-bottom:1px solid var(--line);padding-bottom:10px}
+.summary-group:last-child{border:0;padding-bottom:0}
+.summary-group strong{font-size:13px;color:var(--navy)}
+.summary-group ul{padding-left:19px;font-size:14px;margin:4px 0}
+.summary-group li{margin:4px 0}
+.note{margin-top:15px}
+.primary{background:var(--navy);color:white;border-color:var(--navy);width:100%;margin-top:13px}
+.secondary{width:100%;margin-top:8px;font-size:13px}
+.status{min-height:22px;font-size:13px;color:var(--muted);margin-top:9px}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:24px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.header-inner,main{padding-left:18px;padding-right:18px}.controls{align-items:start}.tabs{gap:5px}.tabs button{font-size:13px}.side{padding:20px}.principle,.domain-header{padding-left:17px;padding-right:17px}}
+@media(max-width:480px){.principle-top{flex-direction:column}.header-inner{align-items:start;flex-direction:column;gap:3px}.controls{display:block}.tabs{margin-top:8px}.controls>div+div{margin-top:15px}select#stage{width:100%}}
+@media print{body{background:white}header{background:white;color:var(--navy);border-bottom:2px solid var(--navy)}.header-inner small{color:var(--muted)}.layout{display:block}.panel{box-shadow:none;margin-bottom:12px}.controls,.primary,.secondary,.status,summary{display:none}.principle{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><span class="brand">Waconia Way</span><small>Development discussion · Working sample</small></div></header>
+<main>
+<div class="intro">
+<h1>Coach development review</h1>
+<p>Choose your stage and review a principle set. Select what you believe deserves intentional attention; suggest changes where the draft misses the mark.</p>
+</div>
+<div class="controls">
+<div><label for="stage" class="field">Development stage</label><select id="stage"></select></div>
+<div><label class="field" id="domain-label">Principle set</label><div class="tabs" role="tablist" aria-labelledby="domain-label" id="tabs"></div></div>
+</div>
+<div class="layout">
+<section class="panel" id="domain-panel" role="tabpanel" aria-labelledby="tab-SK">
+<div class="domain-header"><h2 id="domain-title"></h2><p id="domain-description"></p></div>
+<div id="principles"></div>
+</section>
+<aside class="panel side" aria-labelledby="summary-title">
+<h2 id="summary-title">Your review</h2>
+<p>Choose the principles you want to emphasize. Feedback is optional.</p>
+<div id="summary-list" aria-live="polite"></div>
+<div class="note"><label class="field" for="general">Other feedback or missing principles</label><textarea id="general" placeholder="Anything we should change or add?"></textarea></div>
+<button class="primary" id="download" type="button">Download review</button>
+<button class="secondary" id="clear" type="button">Clear this stage's review</button>
+<div class="status" id="status" role="status"></div>
+</aside>
+</div>
+<footer>Discussion draft only. Proposed learning intentions are not ratings, tryout criteria, or official association standards. Explore another stage without losing your current choices during this session. Download your review before closing.</footer>
+</main>
+<script>
+const DATA = {"stages":[{"id":"mite-foundations","label":"Mite foundations","short":"MF"},{"id":"mite-transition","label":"Mite transition","short":"MT"},{"id":"squirt-1","label":"Squirt year 1","short":"S1"},{"id":"squirt-2","label":"Squirt year 2","short":"S2"},{"id":"peewee-1","label":"Peewee year 1","short":"P1"},{"id":"peewee-2","label":"Peewee year 2","short":"P2"},{"id":"bantam-1","label":"Bantam year 1","short":"BT1"},{"id":"bantam-2","label":"Bantam year 2","short":"BT2"}],"levels":[{"id":0,"label":"Not a priority yet","definition":"No deliberate developmental target at this stage; exposure may still occur where appropriate."},{"id":1,"label":"Introduce","definition":"Recognize the concept and attempt it with support."},{"id":2,"label":"Develop","definition":"Demonstrate with repetition and coaching in a controlled or simplified setting."},{"id":3,"label":"Apply","definition":"Use the competency appropriately in representative game or activity situations."},{"id":4,"label":"Refine","definition":"Execute consistently in varied situations and adjust independently as appropriate."}],"domains":[{"id":"SK","title":"Skating and movement","competencies":[{"id":"SK-01","title":"Ready stance and balance","observableDraft":"Maintains a stable, mobile hockey stance and recovers balance while moving.","stageTargets":{"mite-foundations":1,"mite-transition":2,"squirt-1":3,"squirt-2":3,"peewee-1":4,"peewee-2":4,"bantam-1":4,"bantam-2":4}},{"id":"SK-03","title":"Stopping and starting both directions","observableDraft":"Changes speed and stops under control in either direction.","stageTargets":{"mite-foundations":1,"mite-transition":2,"squirt-1":2,"squirt-2":3,"peewee-1":3,"peewee-2":4,"bantam-1":4,"bantam-2":4}},{"id":"SK-05","title":"Edge control and turns","observableDraft":"Uses edges to turn and change direction while maintaining balance.","stageTargets":{"mite-foundations":1,"mite-transition":2,"squirt-1":2,"squirt-2":3,"peewee-1":3,"peewee-2":4,"bantam-1":4,"bantam-2":4}},{"id":"SK-07","title":"Transitions and pivots","observableDraft":"Changes from forward to backward skating and back without losing the play.","stageTargets":{"mite-foundations":0,"mite-transition":1,"squirt-1":1,"squirt-2":2,"peewee-1":3,"peewee-2":3,"bantam-1":4,"bantam-2":4}}]},{"id":"OF","title":"Offensive principles","competencies":[{"id":"OF-01","title":"Move to and use open space","observableDraft":"Creates or occupies useful space when the team has possession.","stageTargets":{"mite-foundations":1,"mite-transition":1,"squirt-1":2,"squirt-2":3,"peewee-1":3,"peewee-2":4,"bantam-1":4,"bantam-2":4}},{"id":"OF-02","title":"Puck support and passing options","observableDraft":"Offers a useful option to the puck carrier at an appropriate distance and angle.","stageTargets":{"mite-foundations":1,"mite-transition":1,"squirt-1":2,"squirt-2":2,"peewee-1":3,"peewee-2":3,"bantam-1":4,"bantam-2":4}},{"id":"OF-03","title":"Attack toward the goal","observableDraft":"Recognizes scoring opportunities and advances play toward them.","stageTargets":{"mite-foundations":1,"mite-transition":2,"squirt-1":2,"squirt-2":3,"peewee-1":3,"peewee-2":4,"bantam-1":4,"bantam-2":4}},{"id":"OF-08","title":"Offensive zone possession and rotation","observableDraft":"Maintains useful spacing and support as possession and player roles change.","stageTargets":{"mite-foundations":0,"mite-transition":0,"squirt-1":1,"squirt-2":1,"peewee-1":2,"peewee-2":2,"bantam-1":3,"bantam-2":4}}]},{"id":"DF","title":"Defensive principles","competencies":[{"id":"DF-01","title":"Protect the goal and dangerous space","observableDraft":"Recognizes threatening space and positions to reduce scoring opportunities.","stageTargets":{"mite-foundations":1,"mite-transition":1,"squirt-1":2,"squirt-2":3,"peewee-1":3,"peewee-2":4,"bantam-1":4,"bantam-2":4}},{"id":"DF-02","title":"Angling and containment","observableDraft":"Uses position and skating to limit an opponent's available options.","stageTargets":{"mite-foundations":0,"mite-transition":1,"squirt-1":1,"squirt-2":2,"peewee-1":3,"peewee-2":3,"bantam-1":4,"bantam-2":4}},{"id":"DF-05","title":"Defensive support and coverage","observableDraft":"Recognizes when to pressure, support or protect space with teammates.","stageTargets":{"mite-foundations":0,"mite-transition":1,"squirt-1":1,"squirt-2":2,"peewee-1":3,"peewee-2":3,"bantam-1":4,"bantam-2":4}},{"id":"DF-07","title":"Backchecking","observableDraft":"Transitions toward defensive responsibilities promptly when possession changes.","stageTargets":{"mite-foundations":1,"mite-transition":1,"squirt-1":2,"squirt-2":2,"peewee-1":3,"peewee-2":3,"bantam-1":4,"bantam-2":4}}]}]};
+const descriptions={SK:"Movement foundations that help players participate confidently and effectively.",OF:"Principles that help players create and use scoring opportunities.",DF:"Principles that help players reduce threats and regain possession."};
+const ui={stage:document.getElementById('stage'),tabs:document.getElementById('tabs'),panel:document.getElementById('domain-panel'),title:document.getElementById('domain-title'),description:document.getElementById('domain-description'),items:document.getElementById('principles'),summary:document.getElementById('summary-list'),general:document.getElementById('general'),status:document.getElementById('status')};
+let stage='peewee-1',domain='SK';
+const review={};
+function state(s=stage){return review[s]||(review[s]={choices:{},general:''})}
+function entry(id){return state().choices[id]||(state().choices[id]={focus:false,feedback:'',note:''})}
+function el(tag, cls, content){const x=document.createElement(tag);if(cls)x.className=cls;if(content!==undefined)x.textContent=content;return x}
+function label(parent, text, id){const x=el('label','field',text);x.htmlFor=id;parent.append(x)}
+function levelFor(c,s=stage){return DATA.levels.find(l=>l.id===c.stageTargets[s])}
+function renderTabs(){
+ ui.tabs.replaceChildren();
+ for(const d of DATA.domains){
+  const t=el('button','',d.title);t.type='button';t.id='tab-'+d.id;t.setAttribute('role','tab');t.setAttribute('aria-selected',String(d.id===domain));t.setAttribute('aria-controls','domain-panel');
+  t.addEventListener('click',()=>{domain=d.id;renderDomain();document.getElementById('tab-'+domain).focus()});
+  t.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();let i=DATA.domains.findIndex(x=>x.id===domain);if(event.key==='Home')i=0;else if(event.key==='End')i=DATA.domains.length-1;else i=(i+(event.key==='ArrowRight'?1:-1)+DATA.domains.length)%DATA.domains.length;domain=DATA.domains[i].id;renderDomain();document.getElementById('tab-'+domain).focus()});
+  ui.tabs.append(t);
+ }
+}
+function renderDomain(){
+ renderTabs();const d=DATA.domains.find(d=>d.id===domain);
+ ui.panel.setAttribute('aria-labelledby','tab-'+domain);ui.title.textContent=d.title;ui.description.textContent=descriptions[d.id];ui.items.replaceChildren();
+ for(const c of d.competencies){
+  const e=entry(c.id), level=levelFor(c);
+  const card=el('article','principle');const top=el('div','principle-top');top.append(el('h3','',c.title),el('span','level',level.label));card.append(top,el('p','',c.observableDraft),el('div','intent','Proposed stage focus: '+level.definition));
+  const row=el('div','actions');const focus=el('label','focus');const cb=document.createElement('input');cb.type='checkbox';cb.checked=e.focus;cb.addEventListener('change',()=>{e.focus=cb.checked;renderSummary()});focus.append(cb,document.createTextNode(' Select as a priority'));row.append(focus);card.append(row);
+  const details=document.createElement('details');details.open=Boolean(e.feedback||e.note);details.append(el('summary','', 'Review or suggest a change'));
+  const form=el('div','feedback');const sid='feedback-'+c.id;label(form,'Your assessment of this proposed focus',sid);
+  const select=document.createElement('select');select.id=sid;for(const item of [['','Not reviewed'],['agree','Agree as written'],['earlier','Introduce or emphasize earlier'],['later','Introduce or emphasize later'],['definition','Change wording or definition'],['remove','Defer, merge or remove'],['discuss','Needs discussion']]){const option=new Option(item[1],item[0]);select.append(option)}
+  select.value=e.feedback;select.addEventListener('change',()=>{e.feedback=select.value;renderSummary()});form.append(select);
+  const nid='note-'+c.id;label(form,'Optional comment',nid);const note=document.createElement('textarea');note.id=nid;note.placeholder='What would you change?';note.value=e.note;note.addEventListener('input',()=>{e.note=note.value;renderSummary()});form.append(note);details.append(form);card.append(details);ui.items.append(card);
+ }
+ ui.general.value=state().general;renderSummary()
+}
+function hasResponse(e){return e&&(e.focus||e.feedback||e.note.trim())}
+function renderSummary(){
+ ui.summary.replaceChildren();let found=false;for(const d of DATA.domains){const selected=d.competencies.filter(c=>hasResponse(state().choices[c.id]));if(!selected.length)continue;found=true;const section=el('div','summary-group');section.append(el('strong','',d.title));const ul=document.createElement('ul');for(const c of selected){const e=state().choices[c.id];ul.append(el('li','',c.title+(e.focus?' · Priority':'')+(e.feedback||e.note.trim()?' · Feedback':'')))}section.append(ul);ui.summary.append(section)}
+ if(!found)ui.summary.append(el('div','empty','Your selected principles and review feedback will appear here.'))
+}
+function exportText(){
+ const lines=['WACONIA WAY — COACH DEVELOPMENT REVIEW','Working discussion sample; not approved standards.',''];
+ const feedbackLabels={agree:'Agree as written',earlier:'Emphasize earlier',later:'Emphasize later',definition:'Change wording or definition',remove:'Defer, merge or remove',discuss:'Needs discussion'};
+ for(const s of DATA.stages){const r=review[s.id];if(!r||(!r.general.trim()&&!Object.values(r.choices).some(hasResponse)))continue;lines.push(s.label.toUpperCase(),'');
+ for(const d of DATA.domains){const cs=d.competencies.filter(c=>hasResponse(r.choices[c.id]));if(!cs.length)continue;lines.push(d.title);
+ for(const c of cs){const e=r.choices[c.id];lines.push('- '+c.title+' ('+c.id+') — proposed: '+levelFor(c,s.id).label);if(e.focus)lines.push('  Selected as a priority');if(e.feedback)lines.push('  Review: '+feedbackLabels[e.feedback]);if(e.note.trim())lines.push('  Comment: '+e.note.trim())}lines.push('')}
+ if(r.general.trim())lines.push('Other feedback: '+r.general.trim(),'');
+ }
+ if(lines.length===3)lines.push('No selections or feedback entered.');
+ return lines.join('\n');
+}
+for(const s of DATA.stages)ui.stage.append(new Option(s.label,s.id));
+ui.stage.value=stage;ui.stage.addEventListener('change',()=>{stage=ui.stage.value;ui.status.textContent='';renderDomain()});
+ui.general.addEventListener('input',()=>{state().general=ui.general.value});
+document.getElementById('download').addEventListener('click',()=>{
+ if(!Object.values(review).some(r=>r.general.trim()||Object.values(r.choices).some(hasResponse))){ui.status.textContent='Select a priority or add feedback before downloading.';return}
+ const url=URL.createObjectURL(new Blob([exportText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Waconia-Way-Coach-Review.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ui.status.textContent='Review downloaded.'
+});
+document.getElementById('clear').addEventListener('click',()=>{if(!confirm('Clear selections and comments for '+DATA.stages.find(s=>s.id===stage).label+'?'))return;delete review[stage];renderDomain();ui.status.textContent='This stage has been cleared.'});
+renderDomain();
+</script>
+</body>
+</html>
